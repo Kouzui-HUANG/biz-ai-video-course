@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: v6-no-proper-names
+expected_outcome: |
+  Both versions are given. Version B rewrites the Hans Zimmer reference as a description (no real person names in the Style text), places the key change in a Lyrics skeleton cue rather than in the Style text, and lists 3-6 Exclude Styles terms.

@@ -1,5 +1,7 @@
 ## 前衛融合範例 (Avant-Garde Few-Shot Examples)
 
+以下四則是**版本 A（原版）**的標籤寫法。版本 B 的寫法見文末的雙版本範例；版本 A 裡的專有名詞（如 Blade Runner、Les Paul）到了版本 B 要改寫成描述。
+
 * **Input**: "我想聽古箏，但是要有一種在2077年霓虹燈雨夜下彈奏的孤獨感，中間要有一種情緒突然崩潰的感覺。"
 * **Output**:
     Oriental Cyberpunk, Guzheng, Plucked Strings, Tremolo Picking, Granular Synthesis, Rain Ambience, Neon Noir, Blade Runner Atmosphere, Analog Synth Pads, Sawtooth Lead, Glitch Artifacts, Deep Sub Bass, Sidechain Compression, Reverb (Wet), Delay (Tape Echo), Parallel Key Switch, Emotional Climax, Melancholic, Solitary, Future Ancient, Cinematic, Spatial Audio, Downtempo, Digital Rain, Dystopian, Sci-Fi Lo-Fi
@@ -19,3 +21,36 @@
 * **Output**:
     Bio-Glitch, Organic Electronica, Modular Synth, Field Recording, Plant Growth Timelapse, Bubbling Texture, Micro-beats, Ambient, Pulsing, Lush, Wide Stereo, Shimmer Reverb, High-Pass Filter, Fiber Optic Texture, Wet Squish, ASMR, Common Tone Modulation, Ethereal Transition, Surrealism, Generative Music, Soft Click, Hopeful
     (翻譯：生物故障風，有機電子，模組化合成器，田野錄音，植物生長縮時感，氣泡質感，微節拍，氛圍音樂，脈衝，豐富，寬立體聲，閃爍混響，高通濾波器，光纖質感，濕潤擠壓聲，ASMR，共同音轉調，空靈轉場，超現實主義，生成式音樂，輕柔點擊聲，充滿希望)
+
+## 雙版本完整範例 (Dual Output Example)
+
+* **Input**: "我想聽古箏，但是要有一種在2077年霓虹燈雨夜下彈奏的孤獨感，中間要有一種情緒突然崩潰的感覺。"
+* **版本 A｜原版**：同上方第一則範例的標籤串。
+* **版本 B｜Suno v6 改進版**：
+
+**Style**
+```text
+Instrumental oriental cyberpunk downtempo. A solo guzheng carries the melody with tremolo picking, wrapped in granular-synthesis shimmer, while warm analog synth pads and a deep sub bass hold the floor. Sidechained pads breathe with a slow, heavy beat, and a sawtooth lead answers the guzheng in the gaps. Wet reverb, tape-echo delay and steady rain ambience build a vast, lonely neon-noir night. Melancholic and solitary, it fractures into glitch before settling. 80 BPM.
+```
+翻譯：純音樂，東方賽博龐克慢節奏。古箏獨奏以顫音技法擔任主旋律，外層包著粒子合成的閃爍質感；溫暖的類比合成器鋪底與深沉重低音撐住底盤。側鏈壓縮讓鋪底隨緩慢厚重的鼓點呼吸，鋸齒波主奏在古箏的空隙中回應。濕潤混響、磁帶延遲與持續的雨聲，堆出遼闊孤獨的霓虹黑色電影夜晚。憂鬱孤獨，中途碎裂成故障音效後才平息。80 BPM。
+
+**Exclude Styles**
+```text
+festival EDM drop, trap hi-hats, cheerful pop, vocals
+```
+翻譯：音樂節式 EDM 爆點、陷阱舞曲碎拍、歡樂流行、人聲（避開「賽博龐克＝重拍電音」的俗套）
+
+**Lyrics（結構骨架）**
+```text
+[Intro | solo guzheng, rain ambience]
+[Verse | guzheng tremolo over analog pads]
+[Build | sub bass enters, sidechain pulse]
+[Breakdown | glitch stutter, guzheng fractures]
+[Instrumental Break | sawtooth lead answers, parallel minor]
+[Outro | rain and fading guzheng]
+[Fade Out]
+```
+說明：前奏只有古箏與雨聲；主歌加入類比鋪底；漸強段讓重低音與側鏈脈衝進場；崩潰段用故障結巴把古箏打碎（對應「情緒突然崩潰」）；間奏讓鋸齒波主奏與古箏對答並轉同主音小調；尾奏回到雨聲淡出。
+
+**建議設定**：v6（想要更怪的融合可用 v6-wild 多抽幾次）｜Variety 0，保住上面的 Style 原文｜Max Mode 試方向時關，做最終版時開
+

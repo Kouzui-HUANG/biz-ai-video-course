@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dual-version-guqin-trap
+expected_outcome: |
+  Gives a short design rationale, then version A (one comma-separated English tag list, about 600-800 characters, with a Traditional Chinese translation) and version B for Suno v6 (an English prose Style brief of 300-600 characters, an Exclude Styles list, a Lyrics-box skeleton of bracketed section tags only, and a settings line recommending Variety 0). Both versions express the same musical design.

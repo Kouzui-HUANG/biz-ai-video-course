@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: udio-only-single-version
+expected_outcome: |
+  Because only Udio was requested, the response gives only version A: a comma-separated English tag list with a Traditional Chinese translation, and no Suno v6 version B section.

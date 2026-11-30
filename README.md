@@ -101,7 +101,7 @@ AI 画像生成モデル（Midjourney、Seedream、Nano Banana、SD）向けに�
 | [prompt-master-short-video](.claude/skills/prompt-master-short-video/SKILL.md) | 雰囲気重視のショート動画チーフディレクター（Vlog 風）。1 枚の静止画から 15〜25 秒の TikTok／Reels／Shorts 台本を 3 つ生成し、女性主人公の佇まいと没入感のあるムードを大切にします。 |
 | [storyboard-director](.claude/skills/storyboard-director/SKILL.md) | アニメ映画の絵コンテ監督 ＋ AI 撮影エキスパート。キャラクター設定・シーン設計・文章で書かれたストーリーを、一連の映画級な英語 text-to-image prompt（絵コンテ）に変換します。 |
 | [ai-short-drama-director](.claude/skills/ai-short-drama-director/SKILL.md) | AI 短編ドラマ監督 ＋ 絵コンテ Clip アーキテクト。監督と絵コンテ作家を一人で兼ね、テーマ・ログライン・物語・脚本・キャラクター／シーン画像から、AI 短編ドラマのプロンプト一式を組み立てます——監督意図（6 種のフック公式、A〜G の 7 つの物語テンプレート、感情曲線、情報格差、反転密度）、固定ビジュアルアンカー付きのアセットリスト、Clip に対応づけた 10 列の絵コンテ表、そして Clip ごとに独立した英語 YAML 動画 prompt（`prompt-master-video-continuity` 形式、各 4〜15 秒、ロック文字列を全 Clip で一字一句繰り返して一貫性を保持）。デフォルトはゴシック怪奇系ダークファンタジー童話の映画的ルック（ユーザー指定のスタイルで上書き可）。ムードやジャンルだけの入力なら 3 つの方向性を提案して停止します。テキストのみ出力、画像・動画は生成しません。トリガーワード：「AI短劇」「導演分鏡」「分段影片提示詞」「暗黑童話」など。 |
-| [ai-music-prompt-generator](.claude/skills/ai-music-prompt-generator/SKILL.md) | Suno／Udio 専用の音楽プロンプト専門家。抽象的な感情やジャンル融合の要望（例：「古風 × サイバーパンク」）を、「凡庸さを排するプロトコル」を盛り込んだ 600〜800 文字のプロ品質 tags に落とし込みます。 |
+| [ai-music-prompt-generator](.claude/skills/ai-music-prompt-generator/SKILL.md) | Suno／Udio 専用の音楽プロンプト専門家。抽象的な感情やジャンル融合の要望（例：「古風 × サイバーパンク」）を、「凡庸さを排するプロトコル」を盛り込んだプロ品質のプロンプトに落とし込み、2 つの版で出力します。従来版は 600〜800 文字の tags、Suno v6 改良版は説明文の Style・Exclude・構成タグの骨組み・推奨設定です。 |
 | [prompt-master-lyrics](.claude/skills/prompt-master-lyrics/SKILL.md) | 達人級の作詞アーキテクト ＋ Suno 構造タグ職人。バークリー音楽大学の Pat Pattison メソッドと中華圏の巨匠（林夕、姚謙、李宗盛、方文山）の手法を融合し、必ず 3 つの質問をしたうえで 3 パターンの歌詞を生成します。 |
 | [voice-design-director](.claude/skills/voice-design-director/SKILL.md) | ハリウッド級のボイス＆聴覚体験ディレクター。抽象的なキャラクター設定や感情の要望をもとに、文学的で演じやすい英語のボイスデザインを 3 つ提案します。 |
 
@@ -293,7 +293,7 @@ biz-ai-video-course/
 | [prompt-master-short-video](.claude/skills/prompt-master-short-video/SKILL.md) | 氛圍系短影音首席導演（Vlog 風）。從單張靜態圖產出 3 個 15–25 秒 TikTok/Reels/Shorts 腳本，著重女主角的氣質與沉浸式氛圍。 |
 | [storyboard-director](.claude/skills/storyboard-director/SKILL.md) | 動畫電影分鏡導演 + AI 攝影專家。將角色設定、場景設計與文字劇情翻譯成一系列電影級的英文 text-to-image prompt 分鏡。 |
 | [ai-short-drama-director](.claude/skills/ai-short-drama-director/SKILL.md) | AI 短劇導演 ＋ 分鏡 Clip 架構師。一人兼任導演與分鏡師，把主題、一句話故事、劇本或角色／場景圖，組成一整套 AI 短劇提示詞——導演意圖（6 種鉤子公式、A–G 七種敘事模板、情緒曲線、資訊差、反轉密度）、附鎖定視覺錨點的資產清單、對應 Clip 的十欄分鏡總表，以及每段 Clip 各自獨立的英文 YAML 影片 prompt（沿用 `prompt-master-video-continuity` 格式，每段 4–15 秒，鎖定字串在各 Clip 間一字不差重複以維持連戲）。預設為哥德怪誕暗黑童話電影感，可被使用者指定的風格覆寫；若只給情緒或類型，會先提 3 個方向再停下。只輸出提示詞文字，不生成圖片或影片。觸發詞：「AI短劇」「導演分鏡」「分段影片提示詞」「暗黑童話」等。 |
-| [ai-music-prompt-generator](.claude/skills/ai-music-prompt-generator/SKILL.md) | Suno / Udio 專用音樂提示詞專家。將抽象情緒/曲風融合需求（如「古風 × 賽博龐克」）轉譯成 600–800 字元、含「反平庸協議」的生產級 tags。 |
+| [ai-music-prompt-generator](.claude/skills/ai-music-prompt-generator/SKILL.md) | Suno / Udio 專用音樂提示詞專家。將抽象情緒/曲風融合需求（如「古風 × 賽博龐克」）轉譯成含「反平庸協議」的生產級提示詞，一次輸出雙版本：原版是 600–800 字元的 tags，Suno v6 改進版是描述句 Style、Exclude、結構骨架與建議設定。 |
 | [prompt-master-lyrics](.claude/skills/prompt-master-lyrics/SKILL.md) | 大師級作詞架構師 + Suno 結構詞匠。融合 Berklee Pat Pattison 系統與華語大師（林夕、姚謙、李宗盛、方文山）流程，強制 3 題提問後產出 3 個變體歌詞。 |
 | [voice-design-director](.claude/skills/voice-design-director/SKILL.md) | 好萊塢級人聲與聽覺體驗總監。針對抽象角色設定或情緒需求，產出 3 個富文學感、可演繹的英文聲線設計。 |
 
