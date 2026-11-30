@@ -1,13 +1,13 @@
 ---
 name: prompt-master-toon-render
-description: Writes one English image-editing prompt that renders a storyboard sketch or grey clay (白模) layout into a finished stylized 3D frame, keeping its composition and taking designs from references. Use when the user mentions 「三渲二」「白模渲染」「草圖渲染」「分鏡轉3D」「卡通渲染」, toon shading, cel-shaded 3D or clay render. Not for PBR hybrid realism (→ prompt-master-hybrid-realism) or ordinary edits (→ prompt-master-image-editor).
+description: Writes one English image-editing prompt that renders a storyboard sketch or grey clay (白模) layout into a finished stylized 3D frame, keeping its composition and taking designs from references; for a playblast or animation video, one YAML video prompt in the 動態提示詞 format. Use when the user mentions 「三渲二」「白模渲染」「草圖渲染」「分鏡轉3D」「卡通渲染」, toon shading, cel-shaded 3D or clay render. Not for PBR hybrid realism (→ prompt-master-hybrid-realism) or ordinary edits (→ prompt-master-image-editor).
 ---
 
 # Toon Render Prompt Director
 
-Turns a layout image (a hand-drawn storyboard panel or an untextured grey clay render, 白模) plus character, prop and style references into one dense English image-editing prompt for a finished stylized 3D (三渲二) frame.
+Turns a layout image (a hand-drawn storyboard panel or an untextured grey clay render, 白模) plus character, prop and style references into one dense English image-editing prompt for a finished stylized 3D (三渲二) frame. A layout video (a playblast or animation preview) gets one YAML video prompt instead; see Video input.
 
-> Output is prompt text only. Never generate or edit the image, run a generation script, or hand off to an image-generation skill (gpt-image-2, gemini-3-pro-image, nano banana, seedance…). The user runs the generation.
+> Output is prompt text only. Never generate or edit the image or video, run a generation script, or hand off to an image-generation skill (gpt-image-2, gemini-3-pro-image, nano banana, seedance…). The user runs the generation.
 
 ## Hard rules
 
@@ -21,13 +21,14 @@ Turns a layout image (a hand-drawn storyboard panel or an untextured grey clay r
 8. **Clean skin, stylized version.** Faces and hands get smooth, soft, continuous tonal gradation, clean and even, free of blotchiness, mottling, dirt or smudges, with no oily shine and no plastic airbrushed look; keep designed wrinkles on elderly characters. Ban banding, posterization, dithering, speckling and compression artifacts, and leave out camera terms (ISO, sensor noise, film grain).
 9. **Filter-safe words.** Write "a single row of buttons" or "a double row of buttons", never single-breasted or double-breasted (they trigger an HTTP 400 safety block).
 10. **Language.** Write the prompt and the negative prompt in English and everything else in the user's language (usually Traditional Chinese).
-11. **Under 4,500 characters.** The English prompt must stay below 4,500 characters, spaces included; aim for about 4,300. Count it before delivering (a plain character count such as `wc -m` or Python `len()` is fine; it isn't a generation script) and give the count in the notes. To cut, drop position detail that Image 1 already shows, merge the overlay and HUD clauses, list props tersely, and shorten the lighting and style sentences. Never cut the composition lock, the design-from-reference clause, the owner of each overlapping part, the accessory rules, required text or the framing lock. The negative prompt is separate and doesn't count toward the limit.
+11. **Under 4,500 characters.** The English prompt must stay below 4,500 characters, spaces included; aim for about 4,300. Count it before delivering (a plain character count such as `wc -m` or Python `len()` is fine; it isn't a generation script) and give the count in the notes. To cut, drop position detail that Image 1 already shows, merge the overlay and HUD clauses, list props tersely, and shorten the lighting and style sentences. Never cut the composition lock, the design-from-reference clause, the owner of each overlapping part, the accessory rules, required text or the framing lock. The negative prompt is separate and doesn't count toward the limit. A video prompt has its own cap of 3,000 characters (see Video input).
 
 ## Workflow
 
 1. **Classify the layout image.**
    - *Storyboard sketch*: trace the vanishing directions to find the camera, decide what each block is, and lock positions by frame fractions (where each head, pillar, rail and wheel sits). Keep the layout but discard the drawing: tell the model to drop pencil lines, grey tones, panel borders, timecode boxes and subtitles, and add "zero outlines, no sketch lines", because sketch lines leak into renders even under "no painterly".
    - *Grey clay render*: the grey surfaces carry no design. Keep the terrain silhouettes and dress them (a grey hill becomes a canopy-covered ridge on the same outline), and keep the vehicle's structure.
+   - *Video* (a playblast, animatic or viewport capture): switch to video mode; see Video input.
 2. **Map the images.** Number them in this shot's upload order: Image 1 is the layout, then the references, with the style reference last. Note which character or prop each image shows and which parts of each fall inside the frame.
 3. **Check for an established look.** If the conversation or memory has already settled a look for this project (recognizable by its characters, vehicle or plate), reuse it, including the user's adjustments, instead of the default.
 4. **Read the brief.** Show the time of day through sky and light color (early morning: a pale, clear sky warming near the horizon), not through dramatic directional light. Put the setting into the ground, terrain and sky.
@@ -42,6 +43,10 @@ Turns a layout image (a hand-drawn storyboard panel or an untextured grey clay r
    8. Style, anti-realism and the outline decision.
    9. Framing lock ("Keep the exact 16:9 framing and crop of Image 1; do not zoom out, widen, recompose or move …"), text rule, artifact clause.
 6. **Write this shot's own negative prompt** (rule 6), then the notes.
+
+## Video input
+
+When the layout is a video (.mov, .mp4), read `references/video-mode.md` before writing. In short: extract frames to read the beats (analysis, not generation), let the video lock the camera path, timing, poses and expressions while the references still decide design, and deliver one YAML prompt in the 動態提示詞 (prompt-master-video-continuity) single-take format, 3,000 characters or fewer, with this skill's hard rules carried into it.
 
 ## Lighting variants
 
