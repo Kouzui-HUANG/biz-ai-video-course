@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rainy-night-production-models
+expected_outcome: |
+  A single English toon-render prompt under 4,500 characters that makes the style frame the main style reference including its low detail and brushwork, lets the clay decide both characters' proportions and face shapes, keeps rain in the air with dry characters, paints the grass as simple masses, keeps brush strokes on the environment, and keeps the fox's coat smooth without relying on the fluffy close-up sheet.

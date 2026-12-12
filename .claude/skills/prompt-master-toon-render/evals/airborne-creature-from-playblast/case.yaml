@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: airborne-creature-from-playblast
+expected_outcome: |
+  A toon-render prompt under 4,500 characters in which the paper-crane sprite is clearly airborne in front of the fence post with a gap, touching nothing, and whose wings follow the folded, body-wrapping pose of Image 1 rather than the spread wings of the design sheets.
